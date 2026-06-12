@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name | Next-Gen Web Architect</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* FUTURISTIC CSS STYLES */
+        :root {
+            --bg-deep: #050509;
+            --bg-panel: #0d0d16;
+            --white: #FAFAFA;
+            --gray-text: #8b8b9e;
+            
+            --neon-cyan: #0ff;
+            --neon-cyan-dim: rgba(0, 255, 255, 0.5);
+            --neon-purple: #9d00ff;
+            --neon-magenta: #ff00ff;
+            
+            --font-heading: 'Orbitron', sans-serif;
+            --font-body: 'Roboto Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--white);
+            font-family: var(--font-body);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(10, 10, 20, 0.7) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(10, 10, 20, 0.7) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 1.5rem 5%;
+            background: rgba(5, 5, 9, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--neon-cyan-dim);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .logo {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--white);
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        nav .logo:hover::after {
+            content: 'YourBrand.';
+            position: absolute; left: 2px; top: 0;
+            color: var(--neon-magenta);
+            opacity: 0.7;
+            z-index: -1;
+            filter: blur(1px);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--gray-text);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute; bottom: -5px; left: 0;
+            width: 0; height: 1px;
+            background: var(--neon-cyan);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 5px var(--neon-cyan);
+        }
+        nav a:hover::before { width: 100%; }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            background: var(--bg-deep);
+            color: var(--white);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            opacity: 0.08;
+            filter: grayscale(100%) contrast(150%);
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--gray-text);
+            margin-bottom: 3rem;
+            max-width: 650px;
+            margin-inline: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            color: var(--neon-purple);
+            text-decoration: none;
+            border: 2px solid var(--neon-purple);
+            font-size: 0.9rem;
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            color: var(--white);
+            border-color: var(--neon-magenta);
+            background: rgba(157, 0, 255, 0.1);
+            box-shadow: 0 0 20px rgba(157, 0, 255, 0.6), inset 0 0 10px rgba(255, 0, 255, 0.3);
+            text-shadow: 0 0 5px var(--white);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute; top: -10px; right: -10px;
+            width: 20px; height: 20px;
+            background: var(--neon-magenta);
+            transform: rotate(45deg);
+            transition: all 0.3s ease;
+        }
+
+        /* Sections */
+        section {
+            padding: 8rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-subtitle {
+            color: var(--neon-cyan);
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            display: block;
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Expertise Grid */
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .expertise-card {
+            background: var(--bg-panel);
+            padding: 3rem 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .expertise-card:hover {
+            border-color: var(--neon-cyan-dim);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .expertise-card::after {
+            content: '01';
+            position: absolute; top: 1rem; right: 1.5rem;
+            color: rgba(255,255,255,0.05);
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .expertise-card:nth-child(2)::after { content: '02'; }
+        .expertise-card:nth-child(3)::after { content: '03'; }
+
+        .expertise-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .expertise-card p {
+            color: var(--gray-text);
+            font-weight: 300;
+            font-size: 0.9rem;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.03) 50%, rgba(255,255,255,0) 100%);
+            background-size: 100% 4px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 400px;
+            background-color: var(--bg-panel);
+            transition: transform 0.6s ease, filter 0.6s ease;
+            object-fit: cover;
+            filter: grayscale(80%);
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.03);
+            filter: grayscale(0%);
+        }
+
+        .project-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent 0%, rgba(13, 13, 22, 0.95) 70%);
+            padding: 3rem 2rem 2rem;
+            color: var(--white);
+            z-index: 3;
+            border-top: 1px solid transparent;
+            transition: all 0.4s ease;
+        }
+        
+        .project-card:hover .project-overlay {
+            border-top-color: var(--neon-cyan-dim);
+        }
+
+        .project-overlay h3 {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .project-overlay p {
+            font-size: 0.8rem;
+            font-weight: 300;
+            color: var(--gray-text);
+            letter-spacing: 1px;
+        }
+
+        /* Inquire Section */
+        .inquire-section {
+            background: var(--bg-panel);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .contact-form {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 1.2rem 1rem;
+            background: rgba(5, 5, 9, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--neon-cyan);
+            background: rgba(0, 255, 255, 0.03);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+
+        textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: rgba(255,255,255,0.2);
+            font-weight: 300;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .btn-submit {
+            background: var(--neon-cyan);
+            color: var(--bg-deep);
+            border: 1px solid var(--neon-cyan);
+            width: 100%;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .btn-submit:hover {
+            background: transparent;
+            color: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.6);
+            text-shadow: 0 0 5px var(--neon-cyan);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            background: var(--bg-deep);
+            color: rgba(255,255,255,0.2);
+            font-size: 0.8rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .hero h1 { font-size: 2.8rem; }
+            section { padding: 5rem 5%; }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particleCanvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0.2;"></canvas>
+
+    <nav>
+        <div class="logo">YourBrand.</div>
+        <ul>
+            <li><a href="#home">Core</a></li>
+            <li><a href="#expertise">Capabilities</a></li>
+            <li><a href="#work">Case Studies</a></li>
+            <li><a href="#contact">Initialize</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Engineered for <span>Future</span> Web Standards.</h1>
+            <p>I architect bespoke, high-velocity digital platforms for ventures that demand next-generation performance and scalability.</p>
+            <a href="#contact" class="btn">Initialize Project</a>
+        </div>
+    </header>
+
+    <section id="expertise">
+        <div class="section-header">
+            <span class="section-subtitle">Technical Core</span>
+            <h2 class="section-title">Operational Capabilities</h2>
+        </div>
+        <div class="expertise-grid">
+            <div class="expertise-card">
+                <h3>Architecture Design</h3>
+                <p>Constructing modular, scalable backends and frontends using modern frameworks. Optimized for load, security, and computational efficiency.</p>
+            </div>
+            <div class="expertise-card">
+                <h3>UI/UX Systems</h3>
+                <p>Developing component-based interfaces prioritizing user intuition. Pixel-perfect implementations utilizing advanced CSS and animation states.</p>
+            </div>
+            <div class="expertise-card">
+                <h3>Deployment Pipeline</h3>
+                <p>Integrating CI/CD workflows, containerization, and serverless technologies for seamless, automated deployment cycles and zero downtime.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" style="background: var(--bg-deep);">
+        <div class="section-header">
+            <span class="section-subtitle">System Logs</span>
+            <h2 class="section-title">Selected Deployments</h2>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="Robotics Interface Portal" class="project-img">
+                <div class="project-overlay">
+                    <h3>Aegis Robotics</h3>
+                    <p>Real-time Telemetry Dashboard & AI Control Panel</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=80" alt="Quantum Data Visualization site" class="project-img">
+                <div class="project-overlay">
+                    <h3>Synapse Data</h3>
+                    <p>Blockchain Ledger Visualizer & API Documentation Portal</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=800&q=80" alt="E-Commerce Exchange Platform" class="project-img">
+                <div class="project-overlay">
+                    <h3>Nexus Trade</h3>
+                    <p>High-Volume E-Commerce Exchange & Supply Chain Tracker</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=800&q=80" alt="Futuristic Fashion Boutique" class="project-img">
+                <div class="project-overlay">
+                    <h3>Chroma Apparel</h3>
+                    <p>Augmented Reality Fashion Boutique & Virtual Fitting Room</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="inquire-section">
+        <div class="section-header">
+            <span class="section-subtitle">Connection Protocol</span>
+            <h2 class="section-title">Begin Inquiry Initialization</h2>
+        </div>
+        <form class="contact-form" action="https://formspree.io/f/xrevopbb" method="POST">
+            <div class="form-group">
+                <input type="text" id="name" name="name" placeholder="SYSTEM_USER_NAME" required>
+            </div>
+            <div class="form-group">
+                <input type="email" id="email" name="email" placeholder="CONTACT_EMAIL_ADDRESS" required>
+            </div>
+            <div class="form-group">
+                <textarea id="message" name="message" placeholder="PROJECT_PARAMETERS & SPECIFICATIONS" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-submit">Send Transmission</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 YourBrand. // System Status: OPERATIONAL. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // --- Basic Particle Background JS ---
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5 + 0.5;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+                this.color = Math.random() > 0.5 ? '#0ff' : '#9d00ff';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function createParticles() {
+            particles = [];
+            const numberOfParticles = (canvas.width * canvas.height) / 10000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        initCanvas();
+        createParticles();
+        animateParticles();
+        window.addEventListener('resize', () => {
+            initCanvas();
+            createParticles();
+        });
+    </script>
+</body>
+</html>
